@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  address   String   @unique // wallet address
+  email     String?  @unique
+  createdAt DateTime @default(now())
+  transfers Transfer[]
+}
+
+model Agent {
+  id                 String    @id @default(uuid())
+  address            String    @unique
+  name               String
+  supportedCurrencies String[]
+  active             Boolean   @default(true)
+  totalSettledUsdc   String    @default("0")
+  createdAt          DateTime  @default(now())
+  transfers          Transfer[]
+}
+
+model Transfer {
+  id               String         @id @default(uuid())
+  onChainId        Int            @unique // transferCounter on contract
+  senderId         String
+  agentId          String?
+  grossAmount      String         // USDC, stored as string to avoid precision loss
+  netAmount        String
+  fee              String
+  targetCurrency   String
+  recipientDetails String         // encrypted / hashed off-chain
+  status           TransferStatus @default(PENDING)
+  txHash           String?        // creation tx
+  completionTxHash String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  sender User   @relation(fields: [senderId], references: [id])
+  agent  Agent? @relation(fields: [agentId], references: [id])
+}
+
+enum TransferStatus {
+  PENDING
+  CLAIMED
+  COMPLETED
+  REFUNDED
+  DISPUTED
+}
