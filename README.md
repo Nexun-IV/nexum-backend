@@ -1,11 +1,11 @@
-# SwiftRemit — Backend API
+# Nexum — Backend API
 
-REST API and on-chain event indexer for SwiftRemit, built with Express, TypeScript, Prisma, and ethers.js.
+REST API and on-chain event indexer for Nexum, built with Express, TypeScript, Prisma, and ethers.js.
 
 ## Responsibilities
 
 - Serves transfer, agent, and user data to the frontend
-- Listens to `SwiftRemit` contract events and syncs state into PostgreSQL in real time
+- Listens to `Nexum` contract events and syncs state into PostgreSQL in real time
 - Provides fee quote proxying and paginated transfer listings
 
 ## Tech Stack
@@ -80,7 +80,7 @@ GET /health  →  { "status": "ok" }
 | `DATABASE_URL` | PostgreSQL connection string |
 | `PORT` | Server port (default: `4000`) |
 | `FRONTEND_URL` | Allowed CORS origin |
-| `CONTRACT_ADDRESS` | Deployed `SwiftRemit` contract address |
+| `CONTRACT_ADDRESS` | Deployed `Nexum` contract address |
 | `RPC_URL` | JSON-RPC endpoint the event listener connects to |
 
 ## Project Structure
